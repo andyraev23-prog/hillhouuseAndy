@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Haunting of Hill House - Literary Analysis Poster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0a0612;
+            --blood: #8b0000;
+            --fog: #d4d4d4;
+            --shadow: #1a1425;
+            --decay: #4a3f5c;
+            --paper: #f4f1e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--midnight);
+            color: var(--fog);
+            overflow-x: hidden;
+        }
+
+        .poster {
+            width: 100vw;
+            min-height: 100vh;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(74, 63, 92, 0.2) 0%, transparent 50%),
+                linear-gradient(180deg, var(--midnight) 0%, var(--shadow) 100%);
+            position: relative;
+            padding: 80px 60px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Decorative elements */
+        .poster::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            animation: slideDown 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 0.95;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--fog) 0%, var(--blood) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        .author {
+            font-family: 'IM Fell English', serif;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            color: var(--decay);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--fog);
+            opacity: 0.6;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .opening-quote {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.1) 0%, rgba(26, 20, 37, 0.4) 100%);
+            border-left: 4px solid var(--blood);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border-radius: 4px;
+        }
+
+        .opening-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 15rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--blood);
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-family: 'IM Fell English', serif;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+        }
+
+        .quote-analysis {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--fog);
+            opacity: 0.85;
+            padding-top: 20px;
+            border-top: 1px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .summary-box {
+            background: rgba(244, 241, 232, 0.05);
+            border: 1px solid var(--decay);
+            padding: 35px;
+            border-radius: 4px;
+            backdrop-filter: blur(5px);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--blood);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .summary-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--fog);
+        }
+
+        .themes-section {
+            margin-bottom: 50px;
+            animation: slideUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .theme-card {
+            background: linear-gradient(135deg, rgba(26, 20, 37, 0.6) 0%, rgba(74, 63, 92, 0.3) 100%);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blood) 0%, transparent 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .theme-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+            border-color: var(--blood);
+        }
+
+        .theme-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--fog);
+            margin-bottom: 15px;
+        }
+
+        .theme-content {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--fog);
+            opacity: 0.85;
+        }
+
+        .craft-section {
+            background: rgba(139, 0, 0, 0.08);
+            border: 2px solid var(--decay);
+            padding: 50px;
+            border-radius: 4px;
+            margin-bottom: 50px;
+            animation: slideUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .craft-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .craft-item {
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .craft-item::before {
+            content: '▪';
+            position: absolute;
+            left: 0;
+            color: var(--blood);
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .craft-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--blood);
+            margin-bottom: 10px;
+        }
+
+        .craft-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--fog);
+            opacity: 0.9;
+        }
+
+        .quote-highlight {
+            font-style: italic;
+            color: var(--blood);
+            opacity: 0.9;
+        }
+
+        .final-quote {
+            background: linear-gradient(135deg, rgba(26, 20, 37, 0.8) 0%, rgba(10, 6, 18, 0.9) 100%);
+            border: 2px solid var(--blood);
+            padding: 50px;
+            text-align: center;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out 1s backwards;
+        }
+
+        .final-quote::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.15) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .final-quote-text {
+            font-family: 'IM Fell English', serif;
+            font-size: 2rem;
+            line-height: 1.7;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 25px;
+        }
+
+        .final-analysis {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--fog);
+            opacity: 0.9;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .emphasis {
+            color: var(--blood);
+            font-weight: 600;
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .craft-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .poster {
+                padding: 40px 30px;
+            }
+            
+            .title {
+                font-size: 3rem;
+            }
+            
+            .quote-text, .final-quote-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <header class="header">
+            <h1 class="title">The Haunting<br>of Hill House</h1>
+            <p class="author">Shirley Jackson</p>
+            <p class="tagline">A Study in Psychological Terror</p>
+        </header>
+
+        <div class="main-grid">
+            <div class="opening-quote">
+                <p class="quote-text">
+                    "No live organism can continue for long to exist sanely under conditions of absolute reality; even larks and katydids are supposed, by some, to dream."
+                </p>
+                <p class="quote-analysis">
+                    <strong style="color: var(--blood);">WHY IT MATTERS:</strong> Jackson opens by destabilizing reality itself. This first sentence establishes the novel's central concern: the impossibility of objective truth and the necessity of subjective perception for survival. The word "sanely" is crucial—Jackson suggests that sanity requires delusion, setting up Eleanor's tragic trajectory. Even nature needs escape from reality, so how can fragile Eleanor cope?
+                </p>
+            </div>
+
+            <div class="summary-box">
+                <h2 class="section-title">Synopsis</h2>
+                <p class="summary-text">
+                    Eleanor Vance, a thirty-two-year-old woman who has spent eleven years caring for her invalid mother, accepts an invitation to Hill House—a mansion with a dark reputation. Dr. Montague, a paranormal investigator, has gathered a small group to document supernatural phenomena. But Hill House doesn't haunt with ghosts alone. It seduces Eleanor with the promise of belonging, twisting her desperate need for home and identity until she cannot distinguish the house's malevolence from her own desires. The horror isn't what Hill House does to Eleanor—it's how perfectly it understands her.
+                </p>
+            </div>
+        </div>
+
+        <div class="themes-section">
+            <h2 class="section-title">Key Themes</h2>
+            <div class="themes-grid">
+                <div class="theme-card">
+                    <h3 class="theme-title">Isolation & Loneliness</h3>
+                    <p class="theme-content">
+                        Eleanor's entire existence is defined by absence—no real home, no friends, no self outside of duty. Hill House offers her belonging, but it's a vampiric intimacy. <span class="quote-highlight">"Journeys end in lovers meeting"</span>—Eleanor repeats this, hoping the house will be her lover, her home. Jackson reveals how loneliness can make us vulnerable to our own destruction.
+                    </p>
+                </div>
+
+                <div class="theme-card">
+                    <h3 class="theme-title">Female Repression</h3>
+                    <p class="theme-content">
+                        Eleanor has lived under patriarchal control her entire life—her mother, her sister's husband, society's expectations. The house mirrors Victorian architecture's oppression of women. Jackson, writing in 1959, captures the suffocation of women denied autonomy, denied even the right to their own minds. Eleanor's tragedy is that she mistakes possession for freedom.
+                    </p>
+                </div>
+
+                <div class="theme-card">
+                    <h3 class="theme-title">Reality vs. Perception</h3>
+                    <p class="theme-content">
+                        What is Hill House? Is it evil, or does it simply reflect Eleanor's fractured psyche? Jackson never answers. The genius is the ambiguity—are the manifestations supernatural or psychological? <span class="quote-highlight">"Whose hand was I holding?"</span> This unanswerable question encapsulates the novel's terror: we can never truly know what's real.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="craft-section">
+            <h2 class="section-title">Jackson's Craft Moves</h2>
+            <div class="craft-grid">
+                <div class="craft-item">
+                    <h3 class="craft-label">Unreliable Narration</h3>
+                    <p class="craft-description">
+                        The third-person narrative stays intimately close to Eleanor's consciousness, blurring objective events with her interpretations. We experience her unraveling in real-time, unable to trust what we read. Jackson makes the reader complicit in Eleanor's descent—we're trapped in her perspective just as she's trapped in the house.
+                    </p>
+                </div>
+
+                <div class="craft-item">
+                    <h3 class="craft-label">Architectural Horror</h3>
+                    <p class="craft-description">
+                        <span class="quote-highlight">"Hill House, not sane, stood by itself against its hills."</span> Jackson personifies architecture, making the house's wrongness—angles slightly off, doors that swing closed, rooms that feel malevolent—a character itself. The space becomes psychological terrain.
+                    </p>
+                </div>
+
+                <div class="craft-item">
+                    <h3 class="craft-label">Psychological Precision</h3>
+                    <p class="craft-description">
+                        Jackson, who struggled with agoraphobia and anxiety, writes mental illness with devastating accuracy. Eleanor's fantasy life, her inability to connect, her desperate self-talk—these aren't plot devices but intimate portraits of a mind at war with itself.
+                    </p>
+                </div>
+
+                <div class="craft-item">
+                    <h3 class="craft-label">Ambiguity as Terror</h3>
+                    <p class="craft-description">
+                        Jackson refuses clarity. Is Eleanor possessed, mentally ill, or both? Is Hill House evil or is Eleanor projecting? By leaving these questions unanswered, Jackson creates lasting unease. The horror continues past the final page because we can never resolve it.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-quote">
+            <p class="final-quote-text">
+                "Hill House itself, not sane, stood against its hills, holding darkness within."
+            </p>
+            <p class="final-analysis">
+                This is Jackson's masterwork—a novel that uses the haunted house genre to examine <span class="emphasis">female identity, mental illness, and the devastating human need for belonging</span>. Hill House isn't just haunted; it's a mirror that reflects Eleanor's inner landscape back at her with such accuracy that it destroys her. The true horror is recognition: Eleanor doesn't want to leave because for the first time, she feels seen. Jackson's genius lies in making us understand that impulse even as we watch it kill her. <span class="emphasis">The house wins not through force, but through offering something more seductive than life itself: a place where Eleanor finally, tragically, belongs.</span>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
